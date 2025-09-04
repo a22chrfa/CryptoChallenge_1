@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<style>
+  body {
+    font-family: monospace;
+    letter-spacing: 3px;
+  }
+
+  input {
+    width: 15px;
+  }
+
+  .inline {
+    display: inline-block;
+    vertical-align: top;
+    text-align: left;
+  }
+</style>
+
+<body>
+  <p><b>Original cipher text</b></p>
+  <p id='originalCipherText'></p>
+  <p><b>Swap letters tool</b></p>
+  <div>
+    <div class="inline">
+      A-><input type="text" id="swap0" value="A"><br>
+      B-><input type="text" id="swap1" value="B"><br>
+      C-><input type="text" id="swap2" value="C"><br>
+      D-><input type="text" id="swap3" value="D"><br>
+      E-><input type="text" id="swap4" value="E"><br>
+      F-><input type="text" id="swap5" value="F"><br>
+      G-><input type="text" id="swap6" value="G"><br>
+      H-><input type="text" id="swap7" value="H"><br>
+      I-><input type="text" id="swap8" value="I"><br>
+      J-><input type="text" id="swap9" value="J"><br>
+      K-><input type="text" id="swap10" value="K"><br>
+      L-><input type="text" id="swap11" value="L"><br>
+      M-><input type="text" id="swap12" value="M"><br>
+      N-><input type="text" id="swap13" value="N"><br>
+      O-><input type="text" id="swap14" value="O"><br>
+      P-><input type="text" id="swap15" value="P"><br>
+      Q-><input type="text" id="swap16" value="Q"><br>
+      R-><input type="text" id="swap17" value="R"><br>
+      S-><input type="text" id="swap18" value="S"><br>
+      T-><input type="text" id="swap19" value="T"><br>
+      U-><input type="text" id="swap20" value="U"><br>
+      V-><input type="text" id="swap21" value="V"><br>
+      W-><input type="text" id="swap22" value="W"><br>
+      X-><input type="text" id="swap23" value="X"><br>
+      Y-><input type="text" id="swap24" value="Y"><br>
+      Z-><input type="text" id="swap25" value="Z"><br>
+    </div>
+    <div class="inline" style="border:1px solid black">
+      <button id="runSwap" onclick="swapfunction();">Run</button>
+      <div id="conversionOutput"><br></div>
+    </div>
+  </div>
+
+  <script>
+    const cipherText = 'KJHWJKFVNWJHKVKJFLKZTJVVWGFHRGWRPSFPZLFKZKYURSGHHJJYCJHHNRPVWZTPJDZTGFGWJZFKWVKYUHGYGUFJATDAGYZTPRDBEPSZSGHHJKYLTKSTKJYJVNXPGYPTDYCFPCJYCRKQZNRPAJFJZPSKATPFRSGHHJBDZKSGYWPRRZTJZZTKRKRPYZKFPVNYPLZGHPCGZZTPGBEPSZGWZTGRPLTGKYIPYZPCZTPRNRZPHTJRJAAJFPYZVNBPPYZGSGYSPJVZTJZZTPRPSTJFJSZPFRSGYIPNJHPRRJUPSGHHJJYCZGUKIPZTPKCPJZTJZZTPNJFPZTPHPFPFJYCGHRMPZSTPRGWSTKVCFPYCGZTJIKYUGYSPFPSGUYKXPCSGHHJTGLPIPFSGHHJZTJZZTPRNHBGVRRZGGCWGFVPZZPFRSGHHJJYCTJIKYUJAAVKPCZTPFDVPRLTKSTUDKCPDRKYJVVWGFHRGWRPSFPZLFKZKYURSGHHJZTPRGVDZKGYLJRPJRNPYGDUTCGZCJRTJODGZPWFGHRTPFVGSMTGVHPRKYJCIPYZDFPGWZTPCJYSKYUHPYCGZSGYUFJZDVJZKGYRSGHHJNGDTJIPRGVIPCZTPWKFRZSFNAZGSTJVVPYUPLTKSTLJRJYPQJHAVPGWJSKATPFZPQZCJRTGYVNJZZJSMCGZBPWGFPNGDHGIPGYZGZTPYPQZSFNAZGSTJVVPYUPSGHHJCGYGZWGFUPZZGRDBHKZJRTGFZFPAGFZKYSJYIJRYGVGYUPFZTJYGYPAJUPSGHHJPQSVDCKYUZTPSVPJFZPQZKZRPVWJYCJYNFPWPFPYSPRNGDHJNTJIPDRPCCGZZTPYPQZSTJVVPYUPNGDLKVVWJSPKRJSTGRPYCJRTAVJKYZPQZJZZJSMCGZNGDWKYCJVVZTPSVDPRNGDYPPCWGFRGVIKYUSFNAZGSTJVVPYUPZLGGYZTPWGVVGLKYUJCCFPRRSGVGYTZZARSGVGYRVJRTRVJRTVDYCUFPYCGZATCRVJRTKZPKUTZGYPZLGJRVJRTZLGXPFGZLGWKIPRVJRTJDFPGVKYRVJRTSZLGCGZXKA';
+    const realLetterDist = {
+      A: 8.2,
+      B: 1.5,
+      C: 2.8,
+      D: 4.3,
+      E: 12.7,
+      F: 2.2,
+      G: 2.0,
+      H: 6.1,
+      I: 7.0,
+      J: 0.15,
+      K: 0.77,
+      L: 4.0,
+      M: 2.4,
+      N: 6.7,
+      O: 7.5,
+      P: 1.9,
+      Q: 0.095,
+      R: 6.0,
+      S: 6.3,
+      T: 9.1,
+      U: 2.8,
+      V: 0.98,
+      W: 2.4,
+      X: 0.15,
+      Y: 2.0,
+      Z: 0.074
+    };
+
+    const cipherTextLetterDist = {
+      A: undefined,
+      B: undefined,
+      C: undefined,
+      D: undefined,
+      E: undefined,
+      F: undefined,
+      G: undefined,
+      H: undefined,
+      I: undefined,
+      J: undefined,
+      K: undefined,
+      L: undefined,
+      M: undefined,
+      N: undefined,
+      O: undefined,
+      P: undefined,
+      Q: undefined,
+      R: undefined,
+      S: undefined,
+      T: undefined,
+      U: undefined,
+      V: undefined,
+      W: undefined,
+      X: undefined,
+      Y: undefined,
+      Z: undefined
+    }
+
+    //Count ciphertext letter and add text to element
+    let originalCipherTextBreaks = '';
+    for (let i = 0; i < cipherText.length; i++) {
+      originalCipherTextBreaks = originalCipherTextBreaks + cipherText[i];
+      if ((i + 1) % 58 == 0) {
+        originalCipherTextBreaks = originalCipherTextBreaks + '<br>';
+      }
+    }
+    let originalCipherTextElement = document.getElementById('originalCipherText');
+    originalCipherTextElement.innerHTML = originalCipherTextBreaks;
+
+    //Iterate A-Z, count occurences in ciphertext and store distribution in object
+    for (i = 97; i <= 122; i++) {
+      let currentLetter = String.fromCharCode(i).toUpperCase();
+      let count = 0;
+
+      for (let j = 0; j < cipherText.length; j++) {
+        if (cipherText[j] === currentLetter) {
+          count++;
+        }
+      }
+      cipherTextLetterDist[currentLetter] = ((count / cipherText.length) * 100).toFixed(2);
+    }
+
+    //Sort and create arrays
+    const realLetterDistArr = [];
+    const cipherLetterDistArr = [];
+
+    const tempArray1 = Object.entries(realLetterDist);
+    tempArray1.sort((a, b) => b[1] - a[1]);
+    for (let i = 0; i < tempArray1.length; i++) {
+      realLetterDistArr.push(tempArray1[i][0]);
+    }
+
+    const tempArray2 = Object.entries(cipherTextLetterDist);
+    tempArray2.sort((a, b) => b[1] - a[1]);
+    for (let i = 0; i < tempArray2.length; i++) {
+      cipherLetterDistArr.push(tempArray2[i][0]);
+    }
+
+    function swapfunction() {
+      document.getElementById('conversionOutput').innerHTML = '';
+      let conversionTable = [];
+      for (let i = 0; i < 26; i++) {
+        conversionTable[i] = document.getElementById('swap' + i).value;
+      }
+      let newStr = '';
+      for (let i = 0; i < cipherText.length; i++) {
+
+        let tempCharIndex = cipherText[i].charCodeAt(0);
+        let swappedChar = conversionTable[tempCharIndex - 65];
+        newStr += swappedChar.toUpperCase();
+      }
+      for (let i = 0; i < newStr.length; i++) {
+        document.getElementById('conversionOutput').innerHTML += newStr[i];
+        if ((i + 1) % 58 == 0) {
+          document.getElementById('conversionOutput').innerHTML += '<br>';
+        }
+      }
+    }
+
+    // find trigrams
+    const countTrigrams = new Map();
+    for (let i = 0; i <= cipherText.length - 3; i++) {
+      const trigram = cipherText.slice(i, i + 3);
+      countTrigrams.set(trigram, (countTrigrams.get(trigram) || 0) + 1);
+    }
+
+    //only list top 10
+    [...countTrigrams.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 10)
+      .forEach(([tri, count]) => {
+        console.log(`${tri} -> ${count}`);
+      });
+
+    // find bigrams
+    const countBigrams = new Map();
+    for (let i = 0; i <= cipherText.length - 2; i++) {
+      const bigram = cipherText.slice(i, i + 2);
+      countBigrams.set(bigram, (countBigrams.get(bigram) || 0) + 1);
+    }
+    //only list top 15
+    [...countBigrams.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 15)
+      .forEach(([bi, countbis]) => {
+        console.log(`${bi} -> ${countbis}`);
+      });
+
+  </script>
+</body>
+
+</html>
